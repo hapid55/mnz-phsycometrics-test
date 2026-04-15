@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NZ Police Psychometric Test Simulation — Package 2</title>
+<style>
+:root{
+  --bg:#f3f6fb;--card:#ffffff;--ink:#142033;--muted:#5e6b80;--line:#d8e0ec;
+  --brand:#185FA5;--brand-dark:#0c447c;--danger:#c43d3d;--ok:#2e7d32;
+  --ar:#5a50c6;--ar-bg:#efedff;--vr:#0f6e56;--vr-bg:#e4f6ef;--nr:#9b630b;--nr-bg:#fdf1df;
+  --shadow:0 10px 30px rgba(20,32,51,.08);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit} strong{font-weight:800}
+.app{min-height:100vh}.scr{display:none}.scr.on{display:block}.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.intro-shell{min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+.intro{max-width:820px;width:100%;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:30px;border-bottom:1px solid var(--line);background:radial-gradient(circle at top right,#dcecff 0,#fff 42%)}
+.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,var(--brand),var(--brand-dark));display:grid;place-items:center;margin-bottom:16px;box-shadow:0 10px 24px rgba(24,95,165,.2)}
+.logo svg{width:28px;height:28px}.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}.hero p{margin:0;color:var(--muted);line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:24px}.stat{background:#f8fbff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.stat b{display:block;font-size:28px;margin-bottom:4px}
+.secgrid{display:grid;gap:10px;padding:0 24px 18px}.sec{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}.dot{width:10px;height:10px;border-radius:999px}.dot.ar{background:var(--ar)}.dot.vr{background:var(--vr)}.dot.nr{background:var(--nr)}
+.sec strong{display:block;font-size:14px}.sec span{color:var(--muted);font-size:12px}.sec em{margin-left:auto;color:var(--muted);font-style:normal;font-size:13px}
+.rules{margin:0 24px 24px;background:#fbfcfe;border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--muted);line-height:1.8}
+.startbar{padding:0 24px 28px}.start-btn{width:100%;padding:16px 18px;font-size:15px;font-weight:800;border-radius:14px;border:none;background:linear-gradient(180deg,var(--brand),var(--brand-dark));color:#fff;cursor:pointer;box-shadow:0 18px 30px rgba(24,95,165,.18)}
+.start-btn:hover{filter:brightness(1.02)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.top-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top-left{display:flex;align-items:center;gap:12px}.mini-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(180deg,var(--brand),var(--brand-dark));display:grid;place-items:center}.mini-logo svg{width:18px;height:18px}.title{font-weight:800}.subtitle{font-size:12px;color:var(--muted)}
+.timer{display:flex;align-items:center;gap:8px;background:#f7f9fc;border:1px solid var(--line);border-radius:999px;padding:8px 12px}.pulse{width:8px;height:8px;border-radius:999px;background:var(--ok)} .pulse.warn{background:#d47c0f}.pulse.crit{background:#d13f3f}.timer strong{min-width:52px;text-align:right}
+.end-btn{border:1px solid #f1c4c4;color:#982d2d;background:#fff5f5;border-radius:999px;padding:8px 12px;cursor:pointer}
+.sec-tabs{display:flex;gap:8px;padding:12px 0}.tab{flex:1;text-align:center;padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:700;cursor:pointer}
+.tab.ar.active{background:var(--ar-bg);border-color:#cfc9ff;color:var(--ar)}.tab.vr.active{background:var(--vr-bg);border-color:#bfe7d7;color:var(--vr)}.tab.nr.active{background:var(--nr-bg);border-color:#f1d39f;color:var(--nr)}
+.prog{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin:4px 0 10px}.bar{height:8px;background:#e8edf5;border-radius:999px;overflow:hidden}.fill{height:100%;width:0%;transition:width .2s}.fill.ar{background:var(--ar)}.fill.vr{background:var(--vr)}.fill.nr{background:var(--nr)}
+.qnav{overflow:auto;white-space:nowrap;padding:12px 0 8px}.qdot{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;margin-right:6px;border:1px solid var(--line);font-size:12px;background:#fff;color:var(--muted);cursor:pointer}
+.qdot.ans.ar{background:var(--ar-bg);border-color:#cfc9ff;color:var(--ar)}.qdot.cur.ar{background:var(--ar);border-color:var(--ar);color:#fff}.qdot.ans.vr{background:var(--vr-bg);border-color:#bfe7d7;color:var(--vr)}.qdot.cur.vr{background:var(--vr);border-color:var(--vr);color:#fff}.qdot.ans.nr{background:var(--nr-bg);border-color:#f1d39f;color:var(--nr)}.qdot.cur.nr{background:var(--nr);border-color:var(--nr);color:#fff}
+.main{padding:20px 0 28px}.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;margin-bottom:14px}.badge i{width:7px;height:7px;border-radius:999px;background:currentColor;display:inline-block}.badge.ar{background:var(--ar-bg);color:var(--ar)} .badge.vr{background:var(--vr-bg);color:var(--vr)} .badge.nr{background:var(--nr-bg);color:var(--nr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}.qtext{font-size:15px;font-weight:800;margin-bottom:10px}.qsub{font-size:16px;line-height:1.7;font-weight:500}.qsub small{font-weight:600;color:var(--muted)}
+.seq-box{font-size:22px;font-weight:900;letter-spacing:2px;background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;text-align:center}
+.opts{display:grid;gap:10px;margin-top:16px}.opt{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;background:#fff}.opt:hover{background:#fbfdff}.opt.sel.ar{border-color:#cfc9ff;background:var(--ar-bg)}.opt.sel.vr{border-color:#bfe7d7;background:var(--vr-bg)}.opt.sel.nr{border-color:#f1d39f;background:var(--nr-bg)}
+.mark{width:28px;height:28px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--muted)}.opt.sel.ar .mark{background:var(--ar);color:#fff;border-color:var(--ar)}.opt.sel.vr .mark{background:var(--vr);color:#fff;border-color:var(--vr)}.opt.sel.nr .mark{background:var(--nr);color:#fff;border-color:var(--nr)}.txt{line-height:1.6}
+.fig-row,.clk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mini{display:flex;flex-direction:column;align-items:center;gap:6px}.mini small,.fopt small,.copt small{color:var(--muted);font-size:11px;font-weight:800}.arrow{font-size:24px;color:var(--muted)}.qmark{width:76px;height:76px;border-radius:16px;border:2px dashed var(--line);display:grid;place-items:center;font-size:30px;color:var(--muted);background:#fbfdff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;width:76px;height:76px;background:#fff;border:1px solid var(--line);border-radius:14px}.g2 svg{width:100%;height:100%}
+.figopts{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:10px;margin-top:16px}.fopt,.copt{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}.fopt .g2,.copt svg{border:2px solid transparent;border-radius:14px}.fopt:hover .g2,.copt:hover svg{border-color:#c8d3e3}.fopt.sel .g2,.copt.sel svg{border-color:var(--brand)}
+.navbar{display:flex;gap:10px;padding:14px 0 24px}.btn{flex:1;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;cursor:pointer;font-weight:800;color:var(--ink)}.btn:hover{background:#fbfdff}.btn.primary{background:linear-gradient(180deg,var(--brand),var(--brand-dark));color:#fff;border:none}.btn:disabled{opacity:.45;cursor:default}
+.result{padding:36px 0 60px}.hero-score{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px;text-align:center}.hero-score h2{margin:0}.score{font-size:64px;font-weight:900;letter-spacing:-.03em}.muted{color:var(--muted)}.secres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.sbox{padding:18px;border-radius:18px;border:1px solid var(--line)}.sbox.ar{background:var(--ar-bg)}.sbox.vr{background:var(--vr-bg)}.sbox.nr{background:var(--nr-bg)}
+.review{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px}.review-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7}.review-item:last-child{border-bottom:none}
+@media (max-width:820px){.grid3,.secres,.figopts{grid-template-columns:1fr 1fr}.top-inner{height:auto;padding:12px 0;align-items:flex-start;flex-direction:column}.navbar{padding-bottom:36px}}
+@media (max-width:560px){.grid3,.secres,.figopts{grid-template-columns:1fr}.score{font-size:48px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="scr on" id="introScr">
+    <div class="intro-shell">
+      <div class="intro">
+        <div class="hero">
+          <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div>
+          <h1>Psychometric Test Simulation — Package 2</h1>
+          <p>A fresh medium-to-hard practice pack with different questions across Abstract, Verbal, and Numerical Reasoning. Answers are intentionally distributed across the option set rather than clustering in one letter.</p>
+        </div>
+        <div class="grid3">
+          <div class="stat"><b>60</b><span>Total questions</span></div>
+          <div class="stat"><b>30</b><span>Minutes</span></div>
+          <div class="stat"><b>Med–Hard</b><span>Difficulty</span></div>
+        </div>
+        <div class="secgrid">
+          <div class="sec"><div class="dot ar"></div><div><strong>Abstract Reasoning</strong><span>Rotations, swaps, clock patterns, odd figure out</span></div><em>20 Q</em></div>
+          <div class="sec"><div class="dot vr"></div><div><strong>Verbal Reasoning</strong><span>Analogy, logic, synonyms, odd word out, sequence</span></div><em>20 Q</em></div>
+          <div class="sec"><div class="dot nr"></div><div><strong>Numerical Reasoning</strong><span>Sequences, ratios, percentages, time-speed-distance</span></div><em>20 Q</em></div>
+        </div>
+        <div class="rules"><strong style="color:var(--ink)">Instructions</strong><br>· One best answer per question<br>· You may move freely between questions using the numbered navigation<br>· Skipped questions can be revisited later<br>· No negative marking for incorrect answers<br>· The test ends automatically when the timer reaches zero</div>
+        <div class="startbar"><button class="start-btn" id="startBtn">Start Practice Test</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="quizScr">
+    <div class="top">
+      <div class="wrap top-inner">
+        <div class="top-left">
+          <div class="mini-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div>
+          <div><div class="title">NZ Police Psychometric Simulation</div><div class="subtitle">Package 2 · Medium to hard</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="timer"><span id="pulse" class="pulse"></span><span class="muted">Time left</span><strong id="timerTxt">30:00</strong></div>
+          <button class="end-btn" id="endBtn">End test</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sec-tabs">
+        <button class="tab ar" id="tab-ar">Abstract</button>
+        <button class="tab vr" id="tab-vr">Verbal</button>
+        <button class="tab nr" id="tab-nr">Numerical</button>
+      </div>
+      <div class="prog"><span id="progLbl">Abstract Reasoning</span><span id="progTxt">0 / 20 answered</span></div>
+      <div class="bar"><div class="fill ar" id="progFill"></div></div>
+      <div class="qnav" id="qnav"></div>
+      <div class="main">
+        <div class="badge ar" id="badge"><i></i><span id="badgeText">Abstract Reasoning</span></div>
+        <div class="card">
+          <div class="qtext" id="qtext"></div>
+          <div id="qcontent"></div>
+        </div>
+      </div>
+      <div class="navbar">
+        <button class="btn" id="prevBtn">← Previous</button>
+        <button class="btn" id="skipBtn">Skip</button>
+        <button class="btn primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="resultScr">
+    <div class="wrap result" id="resultRoot"></div>
+  </section>
+</div>
+<script>
+function sh(t,c,cx,cy,s){
+  cx=cx||24;cy=cy||24;s=s||22;
+  const fc={red:'#E24B4A',blue:'#378ADD',green:'#3B6D11',orange:'#EF9F27',gray:'#888780',black:'#2C2C2A',purple:'#7F77DD',teal:'#1D9E75',pink:'#D4537E',darkgray:'#5F5E5A',brown:'#854F0B',navy:'#0C447C',lime:'#639922'}[c]||c;
+  if(t==='circle')return`<circle cx="${cx}" cy="${cy}" r="${s*.44}" fill="${fc}"/>`;
+  if(t==='sq')return`<rect x="${cx-s*.4}" y="${cy-s*.4}" width="${s*.8}" height="${s*.8}" fill="${fc}"/>`;
+  if(t==='tri')return`<polygon points="${cx},${cy-s*.44} ${cx-s*.4},${cy+s*.36} ${cx+s*.4},${cy+s*.36}" fill="${fc}"/>`;
+  if(t==='dia')return`<polygon points="${cx},${cy-s*.44} ${cx+s*.38},${cy} ${cx},${cy+s*.44} ${cx-s*.38},${cy}" fill="${fc}"/>`;
+  if(t==='star')return`<polygon points="${cx},${cy-s*.44} ${cx+s*.16},${cy-s*.12} ${cx+s*.42},${cy-s*.12} ${cx+s*.21},${cy+s*.1} ${cx+s*.27},${cy+s*.37} ${cx},${cy+s*.2} ${cx-s*.27},${cy+s*.37} ${cx-s*.21},${cy+s*.1} ${cx-s*.42},${cy-s*.12} ${cx-s*.16},${cy-s*.12}" fill="${fc}"/>`;
+  if(t==='cross')return`<rect x="${cx-s*.11}" y="${cy-s*.42}" width="${s*.22}" height="${s*.84}" fill="${fc}"/><rect x="${cx-s*.42}" y="${cy-s*.11}" width="${s*.84}" height="${s*.22}" fill="${fc}"/>`;
+  if(t==='pent')return`<polygon points="${cx},${cy-s*.44} ${cx+s*.42},${cy-s*.12} ${cx+s*.26},${cy+s*.37} ${cx-s*.26},${cy+s*.37} ${cx-s*.42},${cy-s*.12}" fill="${fc}"/>`;
+  if(t==='rect')return`<rect x="${cx-s*.42}" y="${cy-s*.24}" width="${s*.84}" height="${s*.48}" fill="${fc}"/>`;
+  if(t==='hex')return`<polygon points="${cx},${cy-s*.44} ${cx+s*.38},${cy-s*.22} ${cx+s*.38},${cy+s*.22} ${cx},${cy+s*.44} ${cx-s*.38},${cy+s*.22} ${cx-s*.38},${cy-s*.22}" fill="${fc}"/>`;
+  return'';
+}
+function cell(t,c){return`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${sh(t,c)}</svg>`;}
+function G(a,b,c,d){return`<div class="g2">${cell(...a)}${cell(...b)}${cell(...c)}${cell(...d)}</div>`;}
+function clockSvg(h,m){
+  const r=26,cx=32,cy=32;let mk='';
+  for(let i=0;i<12;i++){const a=(i/12)*2*Math.PI-Math.PI/2;mk+=`<line x1="${(cx+Math.cos(a)*r*.82).toFixed(1)}" y1="${(cy+Math.sin(a)*r*.82).toFixed(1)}" x2="${(cx+Math.cos(a)*r*.95).toFixed(1)}" y2="${(cy+Math.sin(a)*r*.95).toFixed(1)}" stroke="#888" stroke-width="1.2"/>`;}
+  const ha=(h/12)*2*Math.PI-Math.PI/2,ma=(m/12)*2*Math.PI-Math.PI/2;
+  return`<svg width="76" height="76" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#555" stroke-width="2"/>${mk}<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ha)*r*.5).toFixed(1)}" y2="${(cy+Math.sin(ha)*r*.5).toFixed(1)}" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ma)*r*.75).toFixed(1)}" y2="${(cy+Math.sin(ma)*r*.75).toFixed(1)}" stroke="#444" stroke-width="1.8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="#333"/></svg>`;
+}
+function cloneFrame(f){return f.map(x=>[x[0],x[1]])}
+function rotCW(f){return [f[2],f[0],f[3],f[1]]}
+function rotCCW(f){return [f[1],f[3],f[0],f[2]]}
+function swapCols(f){return [f[1],f[0],f[3],f[2]]}
+function swapRows(f){return [f[2],f[3],f[0],f[1]]}
+function diagSwap(f){return [f[3],f[1],f[2],f[0]]}
+function antiDiagSwap(f){return [f[0],f[2],f[1],f[3]]}
+function cycleColorsCW(f){const c=[f[0][1],f[1][1],f[2][1],f[3][1]]; return [[f[0][0],c[2]],[f[1][0],c[0]],[f[2][0],c[3]],[f[3][0],c[1]]];}
+function cycleColorsCCW(f){const c=[f[0][1],f[1][1],f[2][1],f[3][1]]; return [[f[0][0],c[1]],[f[1][0],c[3]],[f[2][0],c[0]],[f[3][0],c[2]]];}
+function seeded(seed){let s=seed>>>0; return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
+function shuffleInPlace(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr}
+function shuffleQuestionOptions(qs){
+  const rnd=seeded(20260415);
+  const labels=['A','B','C','D','E'];
+  qs.forEach(q=>{
+    const opts=q.options.map(o=>({...o}));
+    const correct=q.answer;
+    shuffleInPlace(opts,rnd);
+    opts.forEach((o,i)=>o.label=labels[i]);
+    const newCorrect=opts.find(o=>o.isCorrect || o.wasCorrect || o.value===correct || o.origLabel===correct);
+    if(q.type==='text'){
+      const correctOpt=opts.find(o=>o.correct===true || o.value===q.correctValue);
+      if(correctOpt) q.answer=correctOpt.label;
+    } else {
+      const correctOpt=opts.find(o=>o.correct===true);
+      if(correctOpt) q.answer=correctOpt.label;
+    }
+    q.options=opts;
+  });
+}
+function markCorrect(options, correctIndex){
+  return options.map((o,i)=>({label:'', value:o, correct:i===correctIndex}))
+}
+
+const AR=[];
+(function buildAR(){
+  const seqs=[
+    {
+      sub:'Dual rotation', text:'Shapes move clockwise while colours move counter-clockwise. What comes next?',
+      seq:[
+        [['circle','blue'],['sq','red'],['tri','green'],['star','orange']],
+        [['tri','red'],['circle','green'],['star','orange'],['sq','blue']],
+        [['star','green'],['tri','orange'],['sq','blue'],['circle','red']]
+      ],
+      ans:[['sq','orange'],['star','blue'],['circle','red'],['tri','green']]
+    },
+    {
+      sub:'Alternating transforms', text:'The pattern alternates: swap columns, then swap rows. What comes next?',
+      seq:[
+        [['circle','blue'],['sq','red'],['tri','green'],['dia','gray']],
+        [['sq','red'],['circle','blue'],['dia','gray'],['tri','green']],
+        [['dia','gray'],['tri','green'],['sq','red'],['circle','blue']]
+      ],
+      ans:[['tri','green'],['dia','gray'],['circle','blue'],['sq','red']]
+    },
+    {
+      sub:'Black marker shift', text:'Only the black colour moves clockwise; original colours return underneath it. What comes next?',
+      seq:[
+        [['circle','black'],['sq','red'],['tri','green'],['star','orange']],
+        [['circle','blue'],['sq','black'],['tri','green'],['star','orange']],
+        [['circle','blue'],['sq','red'],['tri','black'],['star','orange']]
+      ],
+      ans:[['circle','blue'],['sq','red'],['tri','green'],['star','black']]
+    },
+    {
+      sub:'Diagonal repeat', text:'The frame toggles between the base layout and a diagonal swap. What comes next?',
+      seq:[
+        [['hex','gray'],['pent','purple'],['cross','black'],['circle','teal']],
+        [['circle','teal'],['pent','purple'],['cross','black'],['hex','gray']],
+        [['hex','gray'],['pent','purple'],['cross','black'],['circle','teal']]
+      ],
+      ans:[['circle','teal'],['pent','purple'],['cross','black'],['hex','gray']]
+    },
+    {
+      sub:'Colour cycle', text:'Shapes remain fixed while colours rotate clockwise one step each frame. What comes next?',
+      seq:[
+        [['circle','blue'],['tri','red'],['sq','orange'],['pent','green']],
+        [['circle','orange'],['tri','blue'],['sq','green'],['pent','red']],
+        [['circle','green'],['tri','orange'],['sq','red'],['pent','blue']]
+      ],
+      ans:[['circle','red'],['tri','green'],['sq','blue'],['pent','orange']]
+    },
+    {
+      sub:'Row shift', text:'Top row moves to the bottom, bottom row moves to the top each step. What comes next?',
+      seq:[
+        [['star','red'],['circle','blue'],['sq','gray'],['tri','green']],
+        [['sq','gray'],['tri','green'],['star','red'],['circle','blue']],
+        [['star','red'],['circle','blue'],['sq','gray'],['tri','green']]
+      ],
+      ans:[['sq','gray'],['tri','green'],['star','red'],['circle','blue']]
+    },
+    {
+      sub:'Shape-only rotation', text:'Only the shapes rotate clockwise. Their colours stay with the positions. What comes next?',
+      seq:[
+        [['circle','blue'],['sq','red'],['tri','green'],['star','orange']],
+        [['tri','blue'],['circle','red'],['star','green'],['sq','orange']],
+        [['star','blue'],['tri','red'],['sq','green'],['circle','orange']]
+      ],
+      ans:[['sq','blue'],['star','red'],['circle','green'],['tri','orange']]
+    },
+    {
+      sub:'Counter-rotation', text:'Shapes rotate counter-clockwise while colours rotate clockwise. What comes next?',
+      seq:[
+        [['dia','gray'],['circle','blue'],['sq','red'],['tri','green']],
+        [['circle','red'],['tri','gray'],['dia','green'],['sq','blue']],
+        [['tri','green'],['sq','red'],['circle','blue'],['dia','gray']]
+      ],
+      ans:[['sq','blue'],['dia','green'],['tri','gray'],['circle','red']]
+    },
+    {
+      sub:'Odd figure out', odd:true, text:'Which option is the odd one out?',
+      opts:[
+        [['circle','blue'],['sq','red'],['sq','red'],['circle','blue']],
+        [['tri','green'],['star','orange'],['star','orange'],['tri','green']],
+        [['hex','gray'],['pent','purple'],['pent','purple'],['hex','gray']],
+        [['cross','black'],['dia','teal'],['dia','teal'],['cross','black']],
+        [['circle','blue'],['sq','red'],['tri','green'],['star','orange']]
+      ],
+      correctIndex:4
+    },
+    {
+      sub:'Odd figure out', odd:true, text:'Four options are mirror-symmetric across the main diagonal. Which one is not?',
+      opts:[
+        [['circle','blue'],['sq','red'],['sq','red'],['tri','green']],
+        [['hex','gray'],['star','orange'],['star','orange'],['pent','purple']],
+        [['dia','teal'],['cross','black'],['cross','black'],['dia','teal']],
+        [['circle','red'],['circle','blue'],['circle','blue'],['circle','red']],
+        [['sq','red'],['tri','green'],['circle','blue'],['star','orange']]
+      ],
+      correctIndex:4
+    }
+  ];
+
+  seqs.forEach((q,idx)=>{
+    if(q.odd){
+      AR.push({section:'ar',type:'odd-grid',sub:q.sub,text:q.text,options:markCorrect(q.opts.map(g=>G(...g)),q.correctIndex),answer:'',explain:'One option breaks the shared structural pattern.'});
+    } else {
+      const distractors=[rotCW(q.ans),rotCCW(q.ans),swapCols(q.ans),diagSwap(q.ans)];
+      AR.push({section:'ar',type:'grid',sub:q.sub,text:q.text,seq:q.seq,options:markCorrect([G(...q.ans),...distractors.map(g=>G(...g))],0),answer:'',explain:'Apply the same transformation one more time.'});
+    }
+  });
+
+  const clocks=[
+    {text:'The short hand moves +1 and the long hand moves +2 each step. What comes next?',seq:[[10,1],[11,3],[0,5]],ans:[1,7],ds:[[2,7],[1,8],[1,6],[0,7]]},
+    {text:'The short hand moves +2 while the long hand moves +3. What comes next?',seq:[[2,0],[4,3],[6,6]],ans:[8,9],ds:[[8,8],[9,9],[8,10],[7,9]]},
+    {text:'The short hand moves -1 while the long hand moves +4. What comes next?',seq:[[8,0],[7,4],[6,8]],ans:[5,0],ds:[[5,1],[4,0],[5,11],[6,0]]},
+    {text:'The short hand stays fixed while the long hand moves +5. What comes next?',seq:[[3,1],[3,6],[3,11]],ans:[3,4],ds:[[4,4],[3,3],[2,4],[3,5]]},
+    {text:'The short hand moves +3 while the long hand moves -2. What comes next?',seq:[[1,8],[4,6],[7,4]],ans:[10,2],ds:[[10,1],[9,2],[10,3],[11,2]]},
+    {text:'The short hand moves +1 while the long hand moves +1. What comes next?',seq:[[5,5],[6,6],[7,7]],ans:[8,8],ds:[[8,7],[7,8],[9,8],[8,9]]},
+    {text:'The short hand moves +2 while the long hand does not move. What comes next?',seq:[[0,9],[2,9],[4,9]],ans:[6,9],ds:[[6,8],[5,9],[8,9],[6,10]]},
+    {text:'The short hand moves -2 while the long hand moves -3. What comes next?',seq:[[10,9],[8,6],[6,3]],ans:[4,0],ds:[[4,1],[5,0],[4,11],[3,0]]},
+    {text:'The short hand alternates +1, +2, +1. The long hand alternates +2, +3, +2. What comes next?',seq:[[1,0],[2,2],[4,5]],ans:[5,7],ds:[[6,7],[5,8],[5,6],[4,7]]},
+    {text:'The short hand moves +4 while the long hand moves +2. What comes next?',seq:[[1,2],[5,4],[9,6]],ans:[1,8],ds:[[0,8],[1,7],[2,8],[1,9]]}
+  ];
+  clocks.forEach(c=>AR.push({section:'ar',type:'clock',sub:'Clock pattern',text:c.text,seq:c.seq,options:markCorrect([clockSvg(c.ans[0],c.ans[1]),...c.ds.map(x=>clockSvg(x[0],x[1]))],0),answer:'',explain:'Track both hands separately.'}));
+})();
+
+const VR = [
+  ['Analogy','<strong>Prudent</strong> is to <strong>Careless</strong> as <strong>Transparent</strong> is to ?', ['Visible','Opaque','Clear','Glass','Obvious'], 1, 'The relationship is opposites.'],
+  ['Odd word out','Which word is the odd one out?<br><br><strong>Ledger · Invoice · Receipt · Telescope · Voucher</strong>', ['Ledger','Invoice','Receipt','Telescope','Voucher'], 3, 'Four items are accounting or transaction records.'],
+  ['Word sequence','Which word comes next in the sequence?<br><br><strong>Atom · Molecule · Cell · Tissue · ?</strong>', ['Organ','Blood','Skin','System','Bone'], 0, 'Smallest to larger biological organisation.'],
+  ['Logic reasoning','All inspectors are officers. Some officers are detectives. Mira is an inspector.<br><br>Which statement must be true?', ['Mira is a detective','Mira is an officer','All officers are inspectors','No detectives are inspectors','Mira is not a detective'], 1, 'Inspectors are a subset of officers.'],
+  ['Synonym','Which word has the closest meaning to <strong>Meticulous</strong>?', ['Careless','Detailed','Temporary','Flexible','Rapid'], 1, 'Meticulous means very careful and detailed.'],
+  ['Analogy','<strong>Blueprint</strong> is to <strong>Building</strong> as <strong>Score</strong> is to ?', ['Concert','Musician','Symphony','Audience','Instrument'], 2, 'A blueprint is the plan for a building; a score is the written plan for a symphony.'],
+  ['Odd word out','Which word is the odd one out?<br><br><strong>Orbit · Rotate · Revolve · Spin · Solder</strong>', ['Orbit','Rotate','Revolve','Spin','Solder'], 4, 'Four describe movement; solder is unrelated.'],
+  ['Word sequence','Which word comes next in the sequence?<br><br><strong>Draft · Revise · Edit · Proofread · ?</strong>', ['Publish','Write','Print','Sketch','Outline'], 0, 'Stages of preparing a final document.'],
+  ['Logic reasoning','Ella finished ahead of Finn. Finn finished behind Grace. Hari finished behind Finn but ahead of Isla.<br><br>Which statement must be true?', ['Hari finished ahead of Grace','Grace finished ahead of Ella','Finn finished ahead of Isla','Isla finished ahead of Hari','Ella finished behind Finn'], 2, 'Grace > Finn > Hari > Isla, and Ella > Finn.'],
+  ['Antonym','Which word is the opposite of <strong>Obsolete</strong>?', ['Ancient','Modern','Outdated','Discarded','Broken'], 1, 'Obsolete means outdated; modern is the best opposite.'],
+  ['Analogy','<strong>Catalyst</strong> is to <strong>Reaction</strong> as <strong>Mentor</strong> is to ?', ['Advice','Progress','Student','Classroom','Instruction'], 1, 'A catalyst accelerates a reaction; a mentor accelerates or supports progress.'],
+  ['Odd word out','Which word is the odd one out?<br><br><strong>Mercury · Venus · Mars · Europa · Jupiter</strong>', ['Mercury','Venus','Mars','Europa','Jupiter'], 3, 'Europa is a moon; the others are planets.'],
+  ['Word sequence','Which word comes next in the sequence?<br><br><strong>Hypothesis · Experiment · Observation · Analysis · ?</strong>', ['Evidence','Conclusion','Prediction','Theory','Laboratory'], 1, 'Scientific process sequence.'],
+  ['Logic reasoning','Team C scored more than Team B but less than Team A. Team D scored exactly half of Team B. Team E was the only team to score zero.<br><br>Which statement is most likely true?', ['Team D scored at least 1 point','Team B scored more than Team A','Team E scored more than Team D','Team C scored less than Team B','Team D scored exactly the same as Team C'], 0, 'Since E is the only zero, D must have scored above zero.'],
+  ['Synonym','Which word has the closest meaning to <strong>Lucid</strong>?', ['Confusing','Clear','Sleepy','Technical','Distant'], 1, 'Lucid means clear or easy to understand.'],
+  ['Analogy','<strong>Archive</strong> is to <strong>Records</strong> as <strong>Museum</strong> is to ?', ['Artists','Visitors','Curators','Artifacts','History'], 3, 'An archive stores records; a museum stores artifacts.'],
+  ['Odd word out','Which word is the odd one out?<br><br><strong>Frugal · Economical · Thrifty · Lavish · Sparing</strong>', ['Frugal','Economical','Thrifty','Lavish','Sparing'], 3, 'Lavish is the opposite of the others.'],
+  ['Word sequence','Which word comes next in the sequence?<br><br><strong>Whisper · Murmur · Speak · Announce · ?</strong>', ['Declare','Shout','Pause','Hear','Listen'], 1, 'Intensity of vocal volume increases.'],
+  ['Logic reasoning','Jon is taller than Kai but shorter than Lena. Mina is taller than Jon. Omar is shorter than Kai.<br><br>Who is the tallest?', ['Jon','Kai','Lena','Mina','Omar'], 2, 'Lena > Mina > Jon > Kai > Omar.'],
+  ['Antonym','Which word is the opposite of <strong>Sporadic</strong>?', ['Rare','Occasional','Regular','Random','Limited'], 2, 'Sporadic means irregular or scattered.']
+].map(q=>({section:'vr',type:'text',sub:q[0],text:q[1],options:markCorrect(q[2],q[3]).map(o=>({label:'',value:o.value,correct:o.correct})),answer:'',correctValue:q[2][q[3]],explain:q[4]}));
+
+const NR = [
+  ['Number sequence','Which number comes next?<div class="seq-box">4, 9, 19, 39, ?</div>', ['59','69','79','81','87'], 2, 'Differences double: +5, +10, +20, +40.'],
+  ['Number sequence','Which number comes next?<div class="seq-box">72, 66, 57, 45, ?</div>', ['36','33','31','30','28'], 3, 'Differences are -6, -9, -12, -15.'],
+  ['Ratio / algebra','A team has the ratio of senior to junior staff of 5:3. There are 64 staff altogether. How many are junior?', ['18','20','22','24','28'], 3, 'Eight parts total; each part is 8.'],
+  ['Percentages','A price of $240 is increased by 15%. What is the new price?', ['$264','$270','$276','$282','$288'], 2, '15% of 240 is 36.'],
+  ['Speed, distance, time','A patrol car travels 84 km in 1.2 hours. What is its average speed?', ['60 km/h','65 km/h','70 km/h','72 km/h','75 km/h'], 2, '84 / 1.2 = 70.'],
+  ['Workers and time','If 12 workers complete a task in 15 days, how many days will 20 workers take, assuming the same rate?', ['8','9','10','11','12'], 1, 'Total worker-days = 180.'],
+  ['Fractions','What is one-quarter of one-third of 288?', ['18','20','22','24','26'], 3, '288 / 3 = 96, then / 4 = 24.'],
+  ['Odd one out','Which number is the odd one out?<div class="seq-box">27, 64, 125, 216, 250</div>', ['27','64','125','216','250'], 4, 'The others are perfect cubes.'],
+  ['Average speed','A vehicle covers 120 km at 80 km/h and then 60 km at 40 km/h. What is the average speed for the whole trip?', ['54 km/h','56 km/h','60 km/h','64 km/h','72 km/h'], 2, 'Total distance 180, total time 3 hours.'],
+  ['Percentages','A jacket is discounted by 20% and then by a further 10% on the reduced price. Starting price is $150. What is the final price?', ['$105','$108','$110','$112','$120'], 1, '150 × 0.8 × 0.9 = 108.'],
+  ['Number sequence','Which number comes next?<div class="seq-box">3, 8, 18, 38, ?</div>', ['58','68','76','78','80'], 3, 'Multiply by 2 and add 2 each time.'],
+  ['Ratio / algebra','Red, blue, and white flags are in the ratio 2:5:3. If there are 120 flags, how many are blue?', ['45','50','55','60','65'], 3, 'Ten total parts, each part is 12.'],
+  ['Arithmetic','What is 17.5% of 320?', ['48','52','56','60','64'], 2, '10% is 32, 5% is 16, 2.5% is 8.'],
+  ['Time','A train leaves at 13:35 and arrives at 16:20. How long is the journey?', ['2 h 35 min','2 h 40 min','2 h 45 min','2 h 50 min','3 h 5 min'], 2, 'From 13:35 to 16:20 is 2 hours 45 minutes.'],
+  ['Number sequence','Which number comes next?<div class="seq-box">91, 83, 67, 43, ?</div>', ['15','17','19','21','23'], 1, 'Differences are -8, -16, -24, -32.'],
+  ['Machines and output','If 6 machines produce 540 items in 9 hours, how many items will 10 machines produce in 6 hours?', ['540','600','660','720','780'], 1, 'Rate is 10 items per machine per hour.'],
+  ['Percentages','A salary increases from $48,000 to $54,000. What is the percentage increase?', ['10%','11.5%','12.5%','13%','14%'], 2, 'Increase is 6000; 6000 / 48000 = 12.5%.'],
+  ['Ratio / algebra','A container holds red and black balls in the ratio 7:4. If there are 99 balls in total, how many are black?', ['30','32','34','36','38'], 3, 'Eleven parts total; each part is 9.'],
+  ['Number sequence','Which number comes next?<div class="seq-box">2, 6, 12, 20, 30, ?</div>', ['40','42','44','46','48'], 1, 'Add consecutive even numbers: +4, +6, +8, +10, then +12.'],
+  ['Multi-step arithmetic','A tank is 3/5 full. After 24 litres are added, it becomes 3/4 full. What is the full capacity of the tank?', ['120 litres','140 litres','160 litres','180 litres','200 litres'], 2, 'Difference is 3/20 of the tank, equal to 24 litres.']
+].map(q=>({section:'nr',type:'text',sub:q[0],text:q[1],options:markCorrect(q[2],q[3]).map(o=>({label:'',value:o.value,correct:o.correct})),answer:'',correctValue:q[2][q[3]],explain:q[4]}));
+
+const QS=[...AR,...VR,...NR];
+shuffleQuestionOptions(QS);
+
+const state={i:0,answers:Array(QS.length).fill(null),start:0,left:1800,timer:null};
+const $=id=>document.getElementById(id);
+function show(id){['introScr','quizScr','resultScr'].forEach(x=>$(x).classList.remove('on')); $(id).classList.add('on')}
+function secName(s){return s==='ar'?'Abstract Reasoning':s==='vr'?'Verbal Reasoning':'Numerical Reasoning'}
+function sectionRange(s){return s==='ar'?[0,20]:s==='vr'?[20,40]:[40,60]}
+function startTest(){state.start=Date.now(); state.left=1800; show('quizScr'); render(); tick(); state.timer=setInterval(tick,1000)}
+function tick(){const elapsed=Math.floor((Date.now()-state.start)/1000); state.left=Math.max(0,1800-elapsed); const m=String(Math.floor(state.left/60)).padStart(2,'0'); const s=String(state.left%60).padStart(2,'0'); $('timerTxt').textContent=`${m}:${s}`; $('pulse').className='pulse'+(state.left<=300?' crit':state.left<=600?' warn':''); if(state.left<=0) finishTest()}
+function choose(label){state.answers[state.i]=label; render()}
+function go(delta){state.i=Math.min(QS.length-1,Math.max(0,state.i+delta)); render()}
+function jump(i){state.i=i; render()}
+function jumpTo(sec){state.i=sec==='ar'?0:sec==='vr'?20:40; render()}
+function render(){
+  const q=QS[state.i]; const sec=q.section; const [a,b]=sectionRange(sec); const answeredInSec=state.answers.slice(a,b).filter(Boolean).length;
+  $('progLbl').textContent=secName(sec); $('progTxt').textContent=`${answeredInSec} / ${b-a} answered`; $('progFill').className=`fill ${sec}`; $('progFill').style.width=`${answeredInSec/(b-a)*100}%`;
+  $('badge').className=`badge ${sec}`; $('badgeText').textContent=secName(sec)+' · '+q.sub; ['ar','vr','nr'].forEach(s=>{$('tab-'+s).className=`tab ${s}${sec===s?' active':''}`});
+  $('qtext').innerHTML=`Question ${state.i+1} of ${QS.length}<div class="qsub">${q.text}</div>`;
+  const qc=$('qcontent'); qc.innerHTML='';
+  if(q.type==='text'){
+    const opts=document.createElement('div'); opts.className='opts';
+    q.options.forEach(o=>{const d=document.createElement('div'); d.className=`opt${state.answers[state.i]===o.label?` sel ${sec}`:''}`; d.innerHTML=`<div class="mark">${o.label}</div><div class="txt">${o.value}</div>`; d.onclick=()=>choose(o.label); opts.appendChild(d)}); qc.appendChild(opts);
+  } else if(q.type==='grid'){
+    const row=document.createElement('div'); row.className='fig-row'; q.seq.forEach((g,idx)=>{const m=document.createElement('div'); m.className='mini'; m.innerHTML=`${G(...g)}<small>Frame ${idx+1}</small>`; row.appendChild(m); if(idx<q.seq.length-1){const a=document.createElement('div'); a.className='arrow'; a.textContent='→'; row.appendChild(a)}}); const a1=document.createElement('div'); a1.className='arrow'; a1.textContent='→'; row.appendChild(a1); const qm=document.createElement('div'); qm.className='qmark'; qm.textContent='?'; row.appendChild(qm); qc.appendChild(row);
+    const opts=document.createElement('div'); opts.className='figopts'; q.options.forEach(o=>{const d=document.createElement('div'); d.className=`fopt${state.answers[state.i]===o.label?' sel':''}`; d.innerHTML=`${o.value}<small>${o.label}</small>`; d.onclick=()=>choose(o.label); opts.appendChild(d)}); qc.appendChild(opts);
+  } else if(q.type==='clock'){
+    const row=document.createElement('div'); row.className='clk-row'; q.seq.forEach((hm,idx)=>{const m=document.createElement('div'); m.className='mini'; m.innerHTML=`${clockSvg(hm[0],hm[1])}<small>Frame ${idx+1}</small>`; row.appendChild(m); if(idx<q.seq.length-1){const a=document.createElement('div'); a.className='arrow'; a.textContent='→'; row.appendChild(a)}}); const a1=document.createElement('div'); a1.className='arrow'; a1.textContent='→'; row.appendChild(a1); const qm=document.createElement('div'); qm.className='qmark'; qm.textContent='?'; row.appendChild(qm); qc.appendChild(row);
+    const opts=document.createElement('div'); opts.className='clk-row'; q.options.forEach(o=>{const d=document.createElement('div'); d.className=`copt${state.answers[state.i]===o.label?' sel':''}`; d.innerHTML=`${o.value}<small>${o.label}</small>`; d.onclick=()=>choose(o.label); opts.appendChild(d)}); qc.appendChild(opts);
+  } else if(q.type==='odd-grid') {
+    const opts=document.createElement('div'); opts.className='figopts'; q.options.forEach(o=>{const d=document.createElement('div'); d.className=`fopt${state.answers[state.i]===o.label?' sel':''}`; d.innerHTML=`${o.value}<small>${o.label}</small>`; d.onclick=()=>choose(o.label); opts.appendChild(d)}); qc.appendChild(opts);
+  }
+  $('prevBtn').disabled=state.i===0; $('nextBtn').textContent=state.i===QS.length-1?'Finish test':'Next →';
+  const qnav=$('qnav'); qnav.innerHTML=''; QS.forEach((qq,idx)=>{const s=qq.section; const b=document.createElement('button'); b.className=`qdot ${state.answers[idx]?'ans ':''}${idx===state.i?'cur ':''}${s}`; b.textContent=idx+1; b.onclick=()=>jump(idx); qnav.appendChild(b)})
+}
+function finishTest(){
+  clearInterval(state.timer); show('resultScr');
+  const totalCorrect=QS.reduce((n,q,idx)=>n+(state.answers[idx]===q.answer?1:0),0); const skipped=state.answers.filter(v=>!v).length; const used=1800-state.left;
+  const mk=(a,b)=>{let c=0;for(let i=a;i<b;i++) if(state.answers[i]===QS[i].answer) c++; return c};
+  const ar=mk(0,20), vr=mk(20,40), nr=mk(40,60); const pct=Math.round(totalCorrect/QS.length*100); const grade=pct>=75?['Strong pass','pass']:pct>=55?['Borderline','warn']:['Needs work','fail'];
+  $('resultRoot').innerHTML=`<div class="hero-score"><div class="muted">Test complete</div><h2>Your score</h2><div class="score">${totalCorrect}<span style="font-size:24px;font-weight:700;color:var(--muted)"> / ${QS.length}</span></div><div class="muted">${pct}% correct · Time used ${Math.floor(used/60)}m ${String(used%60).padStart(2,'0')}s · ${skipped} skipped</div><div style="margin-top:12px"><span style="display:inline-block;padding:8px 14px;border-radius:999px;background:${grade[1]==='pass'?'#e6f5e9':grade[1]==='warn'?'#fff4df':'#fdecec'};color:${grade[1]==='pass'?'#1f6a25':grade[1]==='warn'?'#8a5609':'#9f2f2f'};font-weight:800">${grade[0]}</span></div><div class="secres"><div class="sbox ar"><div class="muted">Abstract</div><div style="font-size:34px;font-weight:900;color:var(--ar)">${ar}/20</div></div><div class="sbox vr"><div class="muted">Verbal</div><div style="font-size:34px;font-weight:900;color:var(--vr)">${vr}/20</div></div><div class="sbox nr"><div class="muted">Numerical</div><div style="font-size:34px;font-weight:900;color:var(--nr)">${nr}/20</div></div></div></div><div class="review"><h3 style="margin:0 0 10px">Quick review</h3>${QS.map((q,idx)=>`<div class="review-item"><b>Q${idx+1}</b><div><div>${state.answers[idx]?`Your answer: <strong>${state.answers[idx]}</strong>`:'Skipped'} · Correct: <strong>${q.answer}</strong></div><div class="muted" style="font-size:12px;margin-top:4px">${q.sub} — ${q.explain}</div></div></div>`).join('')}<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="location.reload()">Restart</button><button class="btn primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button></div></div>`
+}
+
+document.getElementById('startBtn').addEventListener('click', startTest);
+document.getElementById('prevBtn').addEventListener('click', ()=>go(-1));
+document.getElementById('nextBtn').addEventListener('click', ()=> state.i===QS.length-1 ? finishTest() : go(1));
+document.getElementById('skipBtn').addEventListener('click', ()=>go(1));
+document.getElementById('endBtn').addEventListener('click', ()=>{ if(confirm('End the test now?')) finishTest() });
+document.getElementById('tab-ar').addEventListener('click', ()=>jumpTo('ar'));
+document.getElementById('tab-vr').addEventListener('click', ()=>jumpTo('vr'));
+document.getElementById('tab-nr').addEventListener('click', ()=>jumpTo('nr'));
+</script>
+</body>
+</html>
